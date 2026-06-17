@@ -1,0 +1,90 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #08111f;
+  color: #f1f5f4;
+  font-family: "Cairo", "Noto Sans Arabic", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(31, 174, 100, 0.3);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #1c3349;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #28486a;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.font-mono-nums {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pitch line texture for header */
+.pitch-lines {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(31, 174, 100, 0.06) 0px,
+      rgba(31, 174, 100, 0.06) 1px,
+      transparent 1px,
+      transparent 64px
+    );
+}
+
+.glow-live {
+  box-shadow: 0 0 0 1px rgba(230, 69, 69, 0.35), 0 6px 24px rgba(230, 69, 69, 0.12);
+}
+
+.glow-gold {
+  box-shadow: 0 0 0 1px rgba(217, 168, 59, 0.35), 0 6px 24px rgba(217, 168, 59, 0.12);
+}
+
+.card-hover {
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+.shimmer {
+  background-image: linear-gradient(90deg, #122436 0px, #1c3349 40px, #122436 80px);
+  background-size: 200px 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
